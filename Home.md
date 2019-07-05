@@ -36,7 +36,8 @@ TOBE
 
 | Library name             | class package name                        | promoted in AIP since V. |
 | -------------------------|:----------------------------------------- |:------------------------ |
-| IBM MQ client            |              | not yet                  |
+| IBM MQ client (Java)     | com.ibm.mq.MQMessage                      | not yet                  |
+| IBM MQ client (.Net)     | IBM.WMQ.MQMessage                         | not yet                  |
 
 
 **Upside** (not yet implemented)
