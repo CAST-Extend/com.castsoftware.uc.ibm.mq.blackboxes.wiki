@@ -118,11 +118,8 @@ As for any analysis, the following checks must be performed in order to ensure c
 2019-06-13 00:44:14,357 INFO  CastIL.EntryPointFinder FindInputs Inputs:     
  [cast#lib]Network.read() (373)    
 ... (approx. 350 predefined methods listed)    
- [System.Web]System.Web.UI.ITextControl.get_Text() (0)                    -- end of input predefined methods    
-
-**TODO AGR: replace below message by IBM MQ BB message**    
-
- **[MessageQueue.dll]System.Messaging.MessageQueue.Receive() (1)**            -- custom definition for readUTF() is taken into account. The number (1) indicate the number of calls to this methods in application source code.    
+ [System.Web]System.Web.UI.ITextControl.get_Text() (0)                    -- end of input predefined methods      
+ ** [MessageQueue.dll]System.Messaging.MessageQueue.Receive() (1)**            -- custom definition for Receive() is taken into account. The number (1) indicate the number of calls to this methods in application source code.    
 ...    
 
 <a name="expect"></a>
