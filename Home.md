@@ -30,7 +30,22 @@ How can one notice such a configuration is required ?
 * When the architecture review revealed that the application acquire data from an IBM MQ queue.    
 * When some System.Messaging methods are listed in the SecurityAnalyzer.log after the message :    
 **`2019-06-12 23:05:34,945 INFO  SecurityAnalyzer.BlackboxDynamic BlackboxInputsAndTargets Method without neither implementation nor definition:`**      
-TOBE 
+...    
+[javax.jms-api-2.0.1]javax.jms.Message.getJMSTimestamp()    
+[javax.jms-api-2.0.1]javax.jms.QueueBrowser.getEnumeration()     
+[javax.jms-api-2.0.1]javax.jms.Connection.close()     
+[javax.jms-api-2.0.1]javax.jms.Connection.createSession([rt.jar]boolean,[rt.jar]int)    
+[javax.jms-api-2.0.1]javax.jms.Session.createQueue(ref [ee.minimum-1.2.1]java.lang.String)    
+[javax.jms-api-2.0.1]javax.jms.Session.createBrowser(ref [javax.jms-api-2.0.1]javax.jms.Queue,ref [ee.minimum-1.2.1]java.lang.String)    
+[javax.jms-api-2.0.1]javax.jms.ConnectionFactory.createConnection()    
+**[javax.jms-api-2.0.1]javax.jms.BytesMessage.readUTF()**    
+[javax.jms-api-2.0.1]javax.jms.MapMessage.getMapNames()    
+[javax.jms-api-2.0.1]javax.jms.MapMessage.getObject(ref [ee.minimum-1.2.1]java.lang.String)    
+[javax.jms-api-2.0.1]javax.jms.ObjectMessage.getObject()    
+[javax.jms-api-2.0.1]javax.jms.StreamMessage.readObject()    
+[javax.jms-api-2.0.1]javax.jms.TextMessage.getText()    
+[javax.jms-api-2.0.1]javax.jms.JMSException.+ctor(ref [ee.minimum-1.2.1]java.lang.String)    
+[javax.jms-api-2.0.1]javax.jms.JMSException.getLinkedException()    
 
 **List of supported libraries and classes** (partial support) for the last release :    
 
@@ -88,10 +103,10 @@ Follow the process described in [Dataflow SME kit](https://extend.castsoftware.c
 As for any analysis, the following checks must be performed in order to ensure correct results:       
 * Check the logs described below:     
 **SecurityAnalyzer.log**     
-1) Check that the custom blackbox named **`MessageQueue.dll_2.1.0`** (version will vary) has been loaded correctly as follow:              
+1) Check that the custom blackbox named **`IBM.MQ.JEE.NET_2.1.0`** (version will vary) has been loaded correctly as follow:              
 
-2019-06-13 00:44:13,500 INFO  CastIL.Application AddBlackbox Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.msmq.blackboxes\configuration\blackboxes\NET_MSMQ.MessageQueue.blackbox.xml     
-2019-06-13 00:44:13,505 INFO  CastIL.Blackboxes.BlackBoxHelper **Validate Validating MessageQueue.dll_2.1.0**     
+2019-06-13 00:44:13,500 INFO  CastIL.Application AddBlackbox Adding blackbox C:\ProgramData\CAST\CAST\Extensions\com.castsoftware.uc.ibm.mq.blackboxes\configuration\blackboxes\IBM.MQ.JEE.NET.blackbox.xml     
+2019-06-13 00:44:13,505 INFO  CastIL.Blackboxes.BlackBoxHelper **Validate Validating IBM.MQ.JEE.NET_2.1.0**     
 2019-06-13 00:44:13,674 WARN  CastIL.Blackboxes.BlackboxTranslator InstallMethod A method overrides that existing method: [cast#lib]Network.read()     
 ...    
 
@@ -104,13 +119,16 @@ As for any analysis, the following checks must be performed in order to ensure c
  [cast#lib]Network.read() (373)    
 ... (approx. 350 predefined methods listed)    
  [System.Web]System.Web.UI.ITextControl.get_Text() (0)                    -- end of input predefined methods    
- **[MessageQueue.dll]System.Messaging.MessageQueue.Receive() (1)**            -- custom definition for Receive() is taken into account. The number (1) indicate the number of calls to this methods in application source code.    
+
+**TODO AGR: replace below message by IBM MQ BB message**    
+
+ **[MessageQueue.dll]System.Messaging.MessageQueue.Receive() (1)**            -- custom definition for readUTF() is taken into account. The number (1) indicate the number of calls to this methods in application source code.    
 ...    
 
 <a name="expect"></a>
 # What results can you expect?
 
-Dataflow analysis will be enabled correctly for .NET applications using MSMQ client to read message from a queue.    
+Dataflow analysis will be enabled correctly for JEE or .NET applications using IBM MQ client to read message synchronously from a queue.    
 As a consequence, you may get flaws found in the log, and violations displayed in the Dashboard, as follow:     
 
 TOBE    
